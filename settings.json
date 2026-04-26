@@ -1,0 +1,316 @@
+{
+  // Cursor UI.
+  "window.customMenuBarAltFocus": false,
+
+  // Manpages: search system calls and C library functions first.
+  "manpages.binary.path": "man -S 2:3",
+  "[manpage]": {
+    "editor.links": false
+  },
+
+  // VSCodeVim replaces vscode-neovim. Do not keep vscode-neovim.* settings here.
+  "vim.leader": ",",
+  "vim.useSystemClipboard": false,
+  "vim.useCtrlKeys": true,
+  "vim.shell": "/bin/bash",
+  "vim.handleKeys": {
+    // Let Vim handle these after unbinding conflicting VS Code/Cursor shortcuts.
+    "<C-y>": true,
+    "<C-i>": true,
+    "<C-o>": true,
+    // Let Cursor handle Ctrl+N/P for suggestion navigation.
+    "<C-n>": false,
+    "<C-p>": false,
+    // Let Cursor keybindings handle Alt+H/L for editor tab navigation.
+    "<A-h>": false,
+    "<A-l>": false
+  },
+
+  // Search behavior.
+  "vim.hlsearch": true,
+  "vim.incsearch": true,
+  "vim.ignorecase": true,
+  "vim.smartcase": true,
+
+  // Insert mode mappings.
+  "vim.insertModeKeyBindingsNonRecursive": [
+    {
+      // Save file.
+      "before": ["<C-s>"],
+      "commands": ["workbench.action.files.save"]
+    },
+    {
+      // Accept the selected completion item from the suggestion list.
+      "before": ["<C-y>"],
+      "commands": ["acceptSelectedSuggestion"]
+    }
+  ],
+
+  // Visual mode mappings.
+  "vim.visualModeKeyBindingsNonRecursive": [
+    {
+      // Move by visual lines, like LazyVim's wrapped-line behavior.
+      "before": ["j"],
+      "after": ["g", "j"]
+    },
+    {
+      "before": ["k"],
+      "after": ["g", "k"]
+    },
+    {
+      "before": ["<Down>"],
+      "after": ["g", "j"]
+    },
+    {
+      "before": ["<Up>"],
+      "after": ["g", "k"]
+    },
+    {
+      // Keep the target visible when jumping between search results.
+      "before": ["n"],
+      "after": ["n", "z", "v"]
+    },
+    {
+      "before": ["N"],
+      "after": ["N", "z", "v"]
+    },
+    {
+      "before": ["<C-s>"],
+      "commands": ["workbench.action.files.save"]
+    },
+    {
+      // Add selected code to Cursor Chat.
+      "before": ["<leader>", "a", "c"],
+      "commands": ["aichat.newchataction"]
+    },
+    {
+      // Add selected code to Cursor Chat.
+      "before": ["<leader>", "a", "f"],
+      "commands": ["aichat.newchataction"]
+    },
+    {
+      "before": ["<leader>", "c", "f"],
+      "commands": ["editor.action.formatSelection"]
+    }
+  ],
+
+  // Normal mode mappings.
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      // Move by visual lines, like LazyVim's wrapped-line behavior.
+      "before": ["j"],
+      "after": ["g", "j"]
+    },
+    {
+      "before": ["k"],
+      "after": ["g", "k"]
+    },
+    {
+      "before": ["<Down>"],
+      "after": ["g", "j"]
+    },
+    {
+      "before": ["<Up>"],
+      "after": ["g", "k"]
+    },
+    {
+      // Keep the target visible when jumping between search results.
+      "before": ["n"],
+      "after": ["n", "z", "v"]
+    },
+    {
+      "before": ["N"],
+      "after": ["N", "z", "v"]
+    },
+    {
+      "before": ["<C-s>"],
+      "commands": ["workbench.action.files.save"]
+    },
+
+    // File, search, and explorer commands.
+    {
+      "before": ["<leader>", "f", "n"],
+      "commands": ["workbench.action.files.newUntitledFile"]
+    },
+    {
+      "before": ["<leader>", "f", "f"],
+      "commands": ["workbench.action.quickOpen"]
+    },
+    {
+      "before": ["<leader>", "f", "g"],
+      "commands": ["workbench.action.findInFiles"]
+    },
+    {
+      "before": ["<leader>", "/"],
+      "commands": ["workbench.action.findInFiles"]
+    },
+    {
+      "before": [",", "s", "s"],
+      "commands": ["workbench.action.gotoSymbol"]
+    },
+    {
+      "before": ["<leader>", ","],
+      "commands": ["workbench.action.showAllEditors"]
+    },
+    {
+      "before": ["<leader>", "f", "b"],
+      "commands": ["workbench.action.showAllEditors"]
+    },
+    {
+      "before": ["<leader>", "e"],
+      "commands": ["workbench.view.explorer"]
+    },
+    {
+      "before": ["<leader>", "E"],
+      "commands": ["workbench.action.toggleSidebarVisibility"]
+    },
+    {
+      "before": ["<leader>", "a", "c"],
+      "commands": ["aichat.newchataction"]
+    },
+    {
+      "before": ["<leader>", "a", "f"],
+      "commands": ["aichat.newchataction"]
+    },
+
+    // Buffer/editor commands.
+    {
+      "before": ["[", "b"],
+      "commands": ["workbench.action.previousEditor"]
+    },
+    {
+      "before": ["]", "b"],
+      "commands": ["workbench.action.nextEditor"]
+    },
+    {
+      "before": ["<leader>", "b", "d"],
+      "commands": ["workbench.action.closeActiveEditor"]
+    },
+    {
+      "before": ["<leader>", "b", "o"],
+      "commands": ["workbench.action.closeOtherEditors"]
+    },
+    {
+      "before": ["<leader>", "b", "b"],
+      "commands": ["workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup"]
+    },
+
+    // Window layout commands.
+    {
+      "before": ["<leader>", "-"],
+      "commands": ["workbench.action.splitEditorDown"]
+    },
+    {
+      "before": ["<leader>", "|"],
+      "commands": ["workbench.action.splitEditorRight"]
+    },
+    {
+      "before": ["<leader>", "w", "d"],
+      "commands": ["workbench.action.closeEditorsInGroup"]
+    },
+
+    // Code navigation and actions.
+    {
+      "before": ["g", "d"],
+      "commands": ["editor.action.revealDefinition"]
+    },
+    {
+      "before": ["g", "D"],
+      "commands": ["editor.action.revealDeclaration"]
+    },
+    {
+      "before": ["g", "I"],
+      "commands": ["editor.action.goToImplementation"]
+    },
+    {
+      "before": ["g", "a", "i"],
+      "commands": ["editor.showCallHierarchy"]
+    },
+    {
+      "before": ["<leader>", "s", "w"],
+      "commands": ["editor.action.referenceSearch.trigger"]
+    },
+    {
+      // LazyVim: Search Word (cwd).
+      "before": ["<leader>", "s", "W"],
+      "commands": [
+        "editor.action.addSelectionToNextFindMatch",
+        {
+          "command": "workbench.action.findInFiles",
+          "args": {
+            "query": "${selectedText}",
+            "triggerSearch": true
+          }
+        }
+      ]
+    },
+    {
+      "before": ["K"],
+      "commands": ["editor.action.showHover"]
+    },
+    {
+      // Query the man page for the symbol under cursor. Keep plain K as VS Code Hover.
+      "before": ["<leader>", "K"],
+      "commands": ["manpages.openFromCursor"]
+    },
+    {
+      "before": ["<leader>", "c", "r"],
+      "commands": ["editor.action.rename"]
+    },
+    {
+      "before": ["<leader>", "c", "f"],
+      "commands": ["editor.action.formatDocument"]
+    },
+    {
+      "before": ["<leader>", "c", "h"],
+      "commands": ["clangd.switchheadersource"]
+    },
+    {
+      "before": ["<leader>", "c", "d"],
+      "commands": ["editor.action.marker.nextInFiles"]
+    },
+    {
+      "before": ["<leader>", "u", "h"],
+      "commands": ["clangd.inlayHints.toggle"]
+    },
+
+    // Function and Git hunk navigation.
+    {
+      "before": ["]", "f"],
+      "after": ["]", "]"]
+    },
+    {
+      "before": ["[", "f"],
+      "after": ["[", "["]
+    },
+    {
+      "before": ["]", "h"],
+      "commands": ["workbench.action.editor.nextChange"]
+    },
+    {
+      "before": ["[", "h"],
+      "commands": ["workbench.action.editor.previousChange"]
+    },
+
+    // Terminal and Git views.
+    {
+      "before": ["<leader>", "f", "t"],
+      "commands": ["workbench.action.terminal.toggleTerminal"]
+    },
+    {
+      "before": ["<leader>", "g", "g"],
+      "commands": ["workbench.view.scm"]
+    }
+  ],
+  "editor.fontFamily": "'JetBrainsMono Nerd Font','Droid Sans Mono', 'monospace', monospace",
+  "editor.fontSize": 16,
+  "editor.inlayHints.enabled": "off",
+  "vim.searchMatchColor": "#ff9e2c99",
+  "vim.searchHighlightColor": "#ff9e2c55",
+
+  // Let Cursor handle Ctrl+P for Quick Open while the integrated terminal is focused.
+  "terminal.integrated.commandsToSkipShell": [
+    "workbench.action.quickOpen"
+  ],
+  "workbench.colorTheme": "Default Dark Modern"
+}

@@ -1,0 +1,170 @@
+[
+  // Alt navigation is handled by VS Code so it works even when the Vim extension
+  // does not receive Alt key sequences from the OS/window manager.
+  {
+    "key": "alt+h",
+    "command": "workbench.action.previousEditorInGroup",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "alt+l",
+    "command": "workbench.action.nextEditorInGroup",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "alt+left",
+    "command": "workbench.action.previousEditorInGroup",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "alt+right",
+    "command": "workbench.action.nextEditorInGroup",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "alt+j",
+    "command": "editor.action.moveLinesDownAction",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "key": "alt+k",
+    "command": "editor.action.moveLinesUpAction",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+
+  // Free Ctrl+Y for VSCodeVim. Cursor/VS Code binds it to select-to-bracket by default.
+  {
+    "key": "ctrl+y",
+    "command": "-editor.action.selectToBracket",
+    "when": "editorTextFocus"
+  },
+
+  // Free Ctrl+I/Ctrl+O for VSCodeVim jump-list navigation.
+  {
+    "key": "ctrl+i",
+    "command": "-editor.action.insertCursorAbove",
+    "when": "editorTextFocus && !inlineChatFocused"
+  },
+  {
+    "key": "ctrl+i",
+    "command": "-list.scrollUp",
+    "when": "inChat"
+  },
+  {
+    "key": "ctrl+i",
+    "command": "-composer.startComposerPrompt",
+    "when": "composerIsEnabled"
+  },
+  {
+    "key": "ctrl+i",
+    "command": "extension.vim_ctrl+i",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "ctrl+o",
+    "command": "-editor.action.marker.nextInFiles",
+    "when": "editorFocus && !inDiffEditor"
+  },
+
+  // Disable Ctrl+L opening Cursor Chat; use Ctrl+Alt+L instead.
+  {
+    "key": "ctrl+l",
+    "command": "-aichat.newchataction"
+  },
+  {
+    "key": "ctrl+alt+l",
+    "command": "aichat.newchataction"
+  },
+
+  // Open files with Ctrl+Alt+P from editor or terminal focus.
+  {
+    "key": "ctrl+alt+p",
+    "command": "workbench.action.quickOpen"
+  },
+  {
+    "key": "ctrl+alt+,",
+    "command": "workbench.action.focusFirstEditorGroup"
+  },
+
+  // Do not let Ctrl+P open Quick Open; Ctrl+N/P are navigation keys.
+  {
+    "key": "ctrl+p",
+    "command": "-workbench.action.quickOpen"
+  },
+
+  // Use Ctrl+N/P like Down/Up, and Ctrl+Y to accept the focused item.
+  {
+    "key": "ctrl+n",
+    "command": "cursorDown",
+    "when": "editorTextFocus && !suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "cursorUp",
+    "when": "editorTextFocus && !suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "-workbench.action.files.newUntitledFile"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "selectNextSuggestion",
+    "when": "suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "selectPrevSuggestion",
+    "when": "suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+y",
+    "command": "acceptSelectedSuggestion",
+    "when": "suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "workbench.action.quickOpenSelectNext",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "workbench.action.quickOpenSelectPrevious",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+y",
+    "command": "workbench.action.acceptSelectedQuickOpenItem",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "list.focusDown",
+    "when": "listFocus && !inputFocus"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "list.focusUp",
+    "when": "listFocus && !inputFocus"
+  },
+  {
+    "key": "ctrl+y",
+    "command": "list.select",
+    "when": "listFocus && !inputFocus"
+  },
+
+  // Use Ctrl+/ to toggle the integrated terminal instead of Ctrl+J.
+  {
+    "key": "ctrl+/",
+    "command": "-editor.action.commentLine",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "-workbench.action.togglePanel"
+  },
+  {
+    "key": "ctrl+/",
+    "command": "workbench.action.terminal.toggleTerminal"
+  }
+]
