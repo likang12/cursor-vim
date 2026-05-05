@@ -8,309 +8,435 @@
     "editor.links": false
   },
 
-  // VSCodeVim replaces vscode-neovim. Do not keep vscode-neovim.* settings here.
+  // VSCodeVim (vscodevim.vim): migrated from ~/.config/nvim-vscode/init.lua (former vscode-neovim).
+  // Not portable from Neovim embed: shortmess / cmdheight / vim.notify → stderr shim.
+  // Disable Neovim (asvetliakov.vscode-neovim) when using this to avoid "command 'type' already exists".
   "vim.leader": ",",
-  "vim.useSystemClipboard": false,
-  "vim.useCtrlKeys": true,
-  "vim.shell": "/bin/bash",
-  "vim.handleKeys": {
-    // Let Vim handle these after unbinding conflicting VS Code/Cursor shortcuts.
-    "<C-y>": true,
-    "<C-i>": true,
-    "<C-o>": true,
-    // Let Cursor handle Ctrl+N/P for suggestion navigation.
-    "<C-n>": false,
-    "<C-p>": false,
-    // Let Cursor keybindings handle Alt+H/L for editor tab navigation.
-    "<A-h>": false,
-    "<A-l>": false
-  },
-
-  // Search behavior.
   "vim.hlsearch": true,
   "vim.incsearch": true,
   "vim.ignorecase": true,
   "vim.smartcase": true,
-
-  // Insert mode mappings.
-  "vim.insertModeKeyBindingsNonRecursive": [
-    {
-      // Save file.
-      "before": ["<C-s>"],
-      "commands": ["workbench.action.files.save"]
-    },
-    {
-      // Accept the selected completion item from the suggestion list.
-      "before": ["<C-y>"],
-      "commands": ["acceptSelectedSuggestion"]
-    }
-  ],
-
-  // Visual mode mappings.
-  "vim.visualModeKeyBindingsNonRecursive": [
-    {
-      // Move by visual lines, like LazyVim's wrapped-line behavior.
-      "before": ["j"],
-      "after": ["g", "j"]
-    },
-    {
-      "before": ["k"],
-      "after": ["g", "k"]
-    },
-    {
-      "before": ["<Down>"],
-      "after": ["g", "j"]
-    },
-    {
-      "before": ["<Up>"],
-      "after": ["g", "k"]
-    },
-    {
-      // Keep the target visible when jumping between search results.
-      "before": ["n"],
-      "after": ["n", "z", "v"]
-    },
-    {
-      "before": ["N"],
-      "after": ["N", "z", "v"]
-    },
-    {
-      "before": ["<C-s>"],
-      "commands": ["workbench.action.files.save"]
-    },
-    {
-      // Add selected code to Cursor Chat.
-      "before": ["<leader>", "a", "c"],
-      "commands": ["aichat.newchataction"]
-    },
-    {
-      // Add selected code to Cursor Chat.
-      "before": ["<leader>", "a", "f"],
-      "commands": ["aichat.newchataction"]
-    },
-    {
-      "before": ["<leader>", "c", "f"],
-      "commands": ["editor.action.formatSelection"]
-    }
-  ],
-
-  // Normal mode mappings.
+  "vim.useSystemClipboard": true,
+  "vim.searchHighlightColor": "#ff9e2c55",
+  // Let Vim handle these so insert-mode maps below run (see init.lua <C-s> / <C-y>).
+  "vim.handleKeys": {
+    "<C-s>": true,
+    "<C-y>": true,
+    "<C-b>": true
+  },
   "vim.normalModeKeyBindingsNonRecursive": [
+    // { "before": ["j"], "after": ["g", "j"] },
+    // { "before": ["k"], "after": ["g", "k"] },
+    // { "before": ["<down>"], "after": ["g", "j"] },
+    // { "before": ["<up>"], "after": ["g", "k"] },
+    // { "before": ["n"], "after": ["n", "z", "v"] },
+    // { "before": ["N"], "after": ["N", "z", "v"] },
+    { "before": ["<C-s>"], "commands": ["workbench.action.files.save"] },
+    { "before": ["<C-b>"], "commands": ["workbench.action.toggleSidebarVisibility"] },
+    { "before": ["<leader>", "f", "n"], "commands": ["workbench.action.files.newUntitledFile"] },
+    { "before": ["<leader>", "f", "f"], "commands": ["workbench.action.quickOpen"] },
+    { "before": ["<leader>", "f", "g"], "commands": ["workbench.action.findInFiles"] },
+    { "before": ["<leader>", "/"], "commands": ["workbench.action.findInFiles"] },
+    { "before": ["<leader>", "s", "s"], "commands": ["workbench.action.gotoSymbol"] },
+    { "before": ["<leader>", ","], "commands": ["workbench.action.showAllEditors"] },
+    { "before": ["<leader>", "f", "b"], "commands": ["workbench.action.showAllEditors"] },
+    { "before": ["<leader>", "e"], "commands": ["workbench.view.explorer"] },
+    { "before": ["<leader>", "E"], "commands": ["workbench.action.toggleSidebarVisibility"] },
+    { "before": ["<leader>", "a", "c"], "commands": ["aichat.newchataction"] },
+    { "before": ["<leader>", "a", "f"], "commands": ["aichat.newchataction"] },
+    { "before": ["[", "b"], "commands": ["workbench.action.previousEditor"] },
+    { "before": ["]", "b"], "commands": ["workbench.action.nextEditor"] },
+    { "before": ["<leader>", "b", "d"], "commands": ["workbench.action.closeActiveEditor"] },
+    { "before": ["<leader>", "b", "o"], "commands": ["workbench.action.closeOtherEditors"] },
+    { "before": ["<leader>", "b", "b"], "commands": ["workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup"] },
+    { "before": ["<leader>", "-"], "commands": ["workbench.action.splitEditorDown"] },
+    { "before": ["<leader>", "|"], "commands": ["workbench.action.splitEditorRight"] },
+    { "before": ["<leader>", "w", "d"], "commands": ["workbench.action.closeEditorsInGroup"] },
+    { "before": ["g", "d"], "commands": ["editor.action.revealDefinition"] },
+    { "before": ["g", "D"], "commands": ["editor.action.revealDeclaration"] },
+    { "before": ["g", "I"], "commands": ["editor.action.goToImplementation"] },
+    { "before": ["g", "a", "i"], "commands": ["editor.showCallHierarchy"] },
+    { "before": ["<leader>", "s", "w"], "commands": ["editor.action.referenceSearch.trigger"] },
     {
-      // Move by visual lines, like LazyVim's wrapped-line behavior.
-      "before": ["j"],
-      "after": ["g", "j"]
-    },
-    {
-      "before": ["k"],
-      "after": ["g", "k"]
-    },
-    {
-      "before": ["<Down>"],
-      "after": ["g", "j"]
-    },
-    {
-      "before": ["<Up>"],
-      "after": ["g", "k"]
-    },
-    {
-      // Keep the target visible when jumping between search results.
-      "before": ["n"],
-      "after": ["n", "z", "v"]
-    },
-    {
-      "before": ["N"],
-      "after": ["N", "z", "v"]
-    },
-    {
-      "before": ["<C-s>"],
-      "commands": ["workbench.action.files.save"]
-    },
-
-    // File, search, and explorer commands.
-    {
-      "before": ["<leader>", "f", "n"],
-      "commands": ["workbench.action.files.newUntitledFile"]
-    },
-    {
-      "before": ["<leader>", "f", "f"],
-      "commands": ["workbench.action.quickOpen"]
-    },
-    {
-      "before": ["<leader>", "f", "g"],
-      "commands": ["workbench.action.findInFiles"]
-    },
-    {
-      "before": ["<leader>", "/"],
-      "commands": ["workbench.action.findInFiles"]
-    },
-    {
-      "before": [",", "s", "s"],
-      "commands": ["workbench.action.gotoSymbol"]
-    },
-    {
-      "before": ["<leader>", ","],
-      "commands": ["workbench.action.showAllEditors"]
-    },
-    {
-      "before": ["<leader>", "f", "b"],
-      "commands": ["workbench.action.showAllEditors"]
-    },
-    {
-      "before": ["<leader>", "e"],
-      "commands": ["workbench.view.explorer"]
-    },
-    {
-      "before": ["<leader>", "E"],
-      "commands": ["workbench.action.toggleSidebarVisibility"]
-    },
-    {
-      "before": ["<leader>", "a", "c"],
-      "commands": ["aichat.newchataction"]
-    },
-    {
-      "before": ["<leader>", "a", "f"],
-      "commands": ["aichat.newchataction"]
-    },
-
-    // Buffer/editor commands.
-    {
-      "before": ["[", "b"],
-      "commands": ["workbench.action.previousEditor"]
-    },
-    {
-      "before": ["]", "b"],
-      "commands": ["workbench.action.nextEditor"]
-    },
-    {
-      "before": ["<leader>", "b", "d"],
-      "commands": ["workbench.action.closeActiveEditor"]
-    },
-    {
-      "before": ["<leader>", "b", "o"],
-      "commands": ["workbench.action.closeOtherEditors"]
-    },
-    {
-      "before": ["<leader>", "b", "b"],
-      "commands": ["workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup"]
-    },
-
-    // Window layout commands.
-    {
-      "before": ["<leader>", "-"],
-      "commands": ["workbench.action.splitEditorDown"]
-    },
-    {
-      "before": ["<leader>", "|"],
-      "commands": ["workbench.action.splitEditorRight"]
-    },
-    {
-      "before": ["<leader>", "w", "d"],
-      "commands": ["workbench.action.closeEditorsInGroup"]
-    },
-
-    // Code navigation and actions.
-    {
-      "before": ["g", "d"],
-      "commands": ["editor.action.revealDefinition"]
-    },
-    {
-      "before": ["g", "D"],
-      "commands": ["editor.action.revealDeclaration"]
-    },
-    {
-      "before": ["g", "I"],
-      "commands": ["editor.action.goToImplementation"]
-    },
-    {
-      "before": ["g", "a", "i"],
-      "commands": ["editor.showCallHierarchy"]
-    },
-    {
-      "before": ["<leader>", "s", "w"],
-      "commands": ["editor.action.referenceSearch.trigger"]
-    },
-    {
-      // LazyVim: Search Word (cwd).
       "before": ["<leader>", "s", "W"],
       "commands": [
-        "editor.action.addSelectionToNextFindMatch",
+        "editor.action.selectWord",
         {
           "command": "workbench.action.findInFiles",
-          "args": {
-            "query": "${selectedText}",
-            "triggerSearch": true
-          }
+          "args": { "triggerSearch": true }
         }
       ]
     },
-    {
-      "before": ["K"],
-      "commands": ["editor.action.showHover"]
-    },
-    {
-      // Query the man page for the symbol under cursor. Keep plain K as VS Code Hover.
-      "before": ["<leader>", "K"],
-      "commands": ["manpages.openFromCursor"]
-    },
-    {
-      "before": ["<leader>", "c", "r"],
-      "commands": ["editor.action.rename"]
-    },
-    {
-      "before": ["<leader>", "c", "f"],
-      "commands": ["editor.action.formatDocument"]
-    },
-    {
-      "before": ["<leader>", "c", "h"],
-      "commands": ["clangd.switchheadersource"]
-    },
-    {
-      "before": ["<leader>", "c", "d"],
-      "commands": ["editor.action.marker.nextInFiles"]
-    },
-    {
-      "before": ["<leader>", "u", "h"],
-      "commands": ["clangd.inlayHints.toggle"]
-    },
-
-    // Function and Git hunk navigation.
-    {
-      "before": ["]", "f"],
-      "after": ["]", "]"]
-    },
-    {
-      "before": ["[", "f"],
-      "after": ["[", "["]
-    },
-    {
-      "before": ["]", "h"],
-      "commands": ["workbench.action.editor.nextChange"]
-    },
-    {
-      "before": ["[", "h"],
-      "commands": ["workbench.action.editor.previousChange"]
-    },
-
-    // Terminal and Git views.
-    {
-      "before": ["<leader>", "f", "t"],
-      "commands": ["workbench.action.terminal.toggleTerminal"]
-    },
-    {
-      "before": ["<leader>", "g", "g"],
-      "commands": ["workbench.view.scm"]
-    }
+    { "before": ["K"], "commands": ["editor.action.showHover"] },
+    { "before": ["<leader>", "K"], "commands": ["manpages.openFromCursor"] },
+    { "before": ["<leader>", "c", "r"], "commands": ["editor.action.rename"] },
+    { "before": ["<leader>", "c", "f"], "commands": ["editor.action.formatDocument"] },
+    { "before": ["<leader>", "c", "h"], "commands": ["clangd.switchheadersource"] },
+    { "before": ["<leader>", "c", "d"], "commands": ["editor.action.marker.nextInFiles"] },
+    { "before": ["<leader>", "u", "h"], "commands": ["clangd.inlayHints.toggle"] },
+    { "before": ["]", "f"], "after": ["]", "]"] },
+    { "before": ["[", "f"], "after": ["[", "["] },
+    { "before": ["]", "h"], "commands": ["workbench.action.editor.nextChange"] },
+    { "before": ["[", "h"], "commands": ["workbench.action.editor.previousChange"] },
+    { "before": ["<leader>", "f", "t"], "commands": ["workbench.action.terminal.toggleTerminal"] },
+    { "before": ["<leader>", "g", "g"], "commands": ["workbench.view.scm"] }
   ],
-  "editor.fontFamily": "'JetBrainsMono Nerd Font','Droid Sans Mono', 'monospace', monospace",
+  "vim.visualModeKeyBindingsNonRecursive": [
+    { "before": ["j"], "after": ["g", "j"] },
+    { "before": ["k"], "after": ["g", "k"] },
+    { "before": ["<down>"], "after": ["g", "j"] },
+    { "before": ["<up>"], "after": ["g", "k"] },
+    { "before": ["n"], "after": ["n", "z", "v"] },
+    { "before": ["N"], "after": ["N", "z", "v"] },
+    { "before": ["]", "f"], "after": ["]", "]"] },
+    { "before": ["[", "f"], "after": ["[", "["] },
+    { "before": ["<leader>", "a", "c"], "commands": ["aichat.newchataction"] },
+    { "before": ["<leader>", "a", "f"], "commands": ["aichat.newchataction"] },
+    { "before": ["<leader>", "c", "f"], "commands": ["editor.action.formatSelection"] },
+    { "before": ["<C-b>"], "commands": ["workbench.action.toggleSidebarVisibility"] }
+  ],
+  "vim.insertModeKeyBindingsNonRecursive": [
+    { "before": ["<C-b>"], "commands": ["workbench.action.toggleSidebarVisibility"] },
+    { "before": ["<C-s>"], "commands": ["workbench.action.files.save"] },
+    { "before": ["<C-y>"], "commands": ["acceptSelectedSuggestion"] }
+  ],
+
+  // Append Output messages without auto-focusing the panel (VS Code 1.96+).
+  "workbench.view.showQuietly": {
+    "workbench.panel.output": true
+  },
+
+  // More predictable split widths when jumping with Ctrl-w h/j/k/l (spatial navigate).
+  "workbench.editor.splitSizing": "equal",
+
+  // "editor.fontFamily": "'Liberation Mono', 'JetBrainsMono Nerd Font','Droid Sans Mono', 'monospace', monospace",
+  // Still disable ligatures for the main Monaco editor when the active font supports this setting.
+  "editor.fontLigatures": false,
   "editor.fontSize": 16,
+  // No caret blink in editor (Chat input follows editor.cursorBlinking too).
+  "editor.cursorBlinking": "solid",
+  // Chat input + code blocks in Chat (relative to editor: +1 size step).
+  "chat.editor.fontSize": 17,
+  // Composer / Agent panel body (next preset above default-scale 1).
+  "cursor.composer.textSizeScale": "1.15",
+  "cursor.composer.planTextSizeScale": "1.15",
   "editor.inlayHints.enabled": "off",
-  "vim.searchMatchColor": "#ff9e2c99",
-  "vim.searchHighlightColor": "#ff9e2c55",
 
   // Let Cursor handle Ctrl+P for Quick Open while the integrated terminal is focused.
   "terminal.integrated.commandsToSkipShell": [
     "workbench.action.quickOpen"
   ],
-  "workbench.colorTheme": "Default Dark Modern"
+
+  "workbench.iconTheme": "material-icon-theme",
+
+  // UI theme: Tokyo Night — editor tokens (only when Color Theme = Tokyo Night).
+  "editor.semanticHighlighting.enabled": true,
+  "editor.semanticTokenColorCustomizations": {
+    "[Tokyo Night]": {
+      "rules": {
+        "type": "#65bcff",
+        "class": "#65bcff",
+        "struct": "#65bcff",
+        "enum": "#65bcff",
+        "interface": "#65bcff",
+        "typeParameter": "#65bcff",
+        "namespace": "#82aaff",
+        "macro": "#86e1fc",
+        "parameter": "#ffc777",
+        "property": "#4fd6be",
+        "variable": "#c8d3f5",
+        "variable.declaration": "#c8d3f5",
+        "variable.member": "#4fd6be",
+        "function": "#7aa2f7",
+        "method": "#7aa2f7"
+      }
+    },
+    "[Catppuccin Mocha]": {
+      "rules": {
+        "namespace": { "fontStyle": "" },
+        "type": { "fontStyle": "" },
+        "class": { "fontStyle": "" },
+        "enum": { "fontStyle": "" },
+        "interface": { "fontStyle": "" },
+        "struct": { "fontStyle": "" },
+        "typeParameter": { "fontStyle": "" },
+        "parameter": { "fontStyle": "" },
+        "variable": { "fontStyle": "" },
+        "property": { "foreground": "#b4befe", "fontStyle": "" },
+        "property:c": { "foreground": "#b4befe", "fontStyle": "" },
+        "property:cpp": { "foreground": "#b4befe", "fontStyle": "" },
+        "variable.member": { "foreground": "#b4befe", "fontStyle": "" },
+        "variable.member:c": { "foreground": "#b4befe", "fontStyle": "" },
+        "variable.member:cpp": { "foreground": "#b4befe", "fontStyle": "" },
+        "enumMember": { "fontStyle": "" },
+        "decorator": { "fontStyle": "" },
+        "event": { "fontStyle": "" },
+        "function": { "fontStyle": "" },
+        "method": { "fontStyle": "" },
+        "macro": { "fontStyle": "" },
+        "function:c": { "fontStyle": "" },
+        "function:cpp": { "fontStyle": "" },
+        "method:c": { "fontStyle": "" },
+        "method:cpp": { "fontStyle": "" },
+        "macro:c": { "fontStyle": "" },
+        "macro:cpp": { "fontStyle": "" },
+        "keyword": { "fontStyle": "" },
+        "modifier": { "fontStyle": "" },
+        "comment": { "fontStyle": "" },
+        "comment:c": { "fontStyle": "" },
+        "comment:cpp": { "fontStyle": "" },
+        "string": { "fontStyle": "" },
+        "number": { "fontStyle": "" },
+        "regexp": { "fontStyle": "" },
+        "operator": { "fontStyle": "" },
+        "label": { "fontStyle": "" }
+      }
+    }
+  },
+  "editor.tokenColorCustomizations": {
+    "[Tokyo Night]": {
+      "comments": "#636da6",
+      "textMateRules": [
+        {
+          "scope": ["comment", "punctuation.definition.comment"],
+          "settings": {
+            "fontStyle": ""
+          }
+        },
+        {
+          "scope": [
+            "string constant.other.placeholder",
+            "string.quoted.double.c constant.other.placeholder",
+            "string.quoted.single.c constant.other.placeholder",
+            "string.quoted.double.cpp constant.other.placeholder",
+            "string.quoted.single.cpp constant.other.placeholder",
+            "meta.embedded.printf string constant.other.placeholder",
+            "constant.other.placeholder.escape printf",
+            "constant.other.placeholder.format-specifier.c",
+            "constant.other.placeholder.format-specifier.cpp"
+          ],
+          "settings": {
+            "foreground": "#fca7ea",
+            "fontStyle": ""
+          }
+        },
+        {
+          "scope": [
+            "keyword.control.directive",
+            "keyword.control.directive.define",
+            "keyword.other.directive",
+            "entity.name.function.preprocessor",
+            "meta.preprocessor.macro-name"
+          ],
+          "settings": {
+            "foreground": "#86e1fc",
+            "fontStyle": ""
+          }
+        },
+        {
+          "scope": ["source.c storage.modifier", "source.cpp storage.modifier"],
+          "settings": {
+            "foreground": "#65bcff",
+            "fontStyle": ""
+          }
+        },
+        {
+          "scope": ["storage.type"],
+          "settings": {
+            "foreground": "#65bcff"
+          }
+        },
+        {
+          "scope": [
+            "entity.name.type",
+            "entity.name.type.struct",
+            "entity.name.type.enum",
+            "entity.name.type.union",
+            "entity.name.type.class"
+          ],
+          "settings": {
+            "foreground": "#65bcff",
+            "fontStyle": ""
+          }
+        },
+        {
+          "scope": [
+            "variable.other.property",
+            "variable.other.object.property",
+            "meta.function-call variable.other.object.property",
+            "variable.other.member"
+          ],
+          "settings": {
+            "foreground": "#4fd6be"
+          }
+        },
+        {
+          "scope": [
+            "variable.parameter",
+            "meta.function.parameters punctuation.definition.variable",
+            "meta.function.parameter variable"
+          ],
+          "settings": {
+            "foreground": "#ffc777"
+          }
+        },
+        {
+          "scope": [
+            "entity.name.function.c",
+            "entity.name.function.cpp",
+            "entity.name.function",
+            "meta.function.c entity.name.function",
+            "meta.function.cpp entity.name.function",
+            "meta.function-call.c entity.name.function",
+            "meta.function-call.cpp entity.name.function",
+            "meta.function-call entity.name.function",
+            "meta.call.c entity.name.function"
+          ],
+          "settings": {
+            "foreground": "#7aa2f7",
+            "fontStyle": ""
+          }
+        },
+        {
+          "scope": [
+            "meta.definition.variable variable.other.readwrite",
+            "meta.definition.variable variable.other.constant",
+            "variable.other.declaration"
+          ],
+          "settings": {
+            "foreground": "#c8d3f5"
+          }
+        },
+        {
+          "scope": [
+            "keyword.control",
+            "keyword.other.c",
+            "keyword.other.cpp",
+            "keyword.operator.word"
+          ],
+          "settings": {
+            "foreground": "#c099ff",
+            "fontStyle": "italic"
+          }
+        },
+        {
+          "scope": ["keyword.control.return", "keyword.control.flow.return"],
+          "settings": {
+            "foreground": "#fca7ea",
+            "fontStyle": "italic"
+          }
+        }
+      ]
+    },
+    "[Catppuccin Mocha]": {
+      "textMateRules": [
+        {
+          "scope": [
+            "entity.name.function",
+            "entity.name.function.preprocessor",
+            "meta.preprocessor",
+            "meta.preprocessor.macro-name",
+            "keyword.control.directive",
+            "keyword.control.directive.define",
+            "keyword.other.directive",
+            "support.function",
+            "meta.function-call",
+            "meta.function-call.c",
+            "meta.function-call.cpp"
+          ],
+          "settings": {
+            "fontStyle": ""
+          }
+        },
+        {
+          "scope": [
+            "variable.other.member",
+            "variable.other.member.c",
+            "variable.other.member.cpp",
+            "variable.other.property",
+            "variable.other.object.property",
+            "variable.other.object.property.c",
+            "variable.other.object.property.cpp",
+            "meta.function-call variable.other.object.property",
+            "meta.field.access.c variable.other.member",
+            "meta.field.access.cpp variable.other.member"
+          ],
+          "settings": {
+            "foreground": "#b4befe",
+            "fontStyle": ""
+          }
+        },
+        {
+          "scope": [
+            "comment",
+            "comment.line",
+            "comment.block",
+            "comment.block.documentation",
+            "punctuation.definition.comment",
+            "comment.line.double-slash",
+            "comment.line.double-slash.c",
+            "comment.line.double-slash.cpp",
+            "comment.line.triple-slash",
+            "comment.line.double-dash",
+            "comment.line.number-sign",
+            "comment.line.percentage",
+            "comment.line.banner",
+            "comment.line.gnu",
+            "comment.line.gnu.c",
+            "comment.block.documentation.c",
+            "comment.block.documentation.cpp",
+            "source.c comment",
+            "source.cpp comment",
+            "comment.block.documentation keyword",
+            "comment.block.documentation keyword.other",
+            "comment.block.documentation keyword.other.doxygen",
+            "comment.block.documentation meta.toc-list",
+            "storage.type.class.doxygen",
+            "storage.type.doxygen"
+          ],
+          "settings": {
+            "fontStyle": ""
+          }
+        }
+      ]
+    }
+  },
+
+  // Chat @-mention / file picker: stronger row focus & selection (quick input + suggest widget).
+  "workbench.colorCustomizations": {
+    "[Tokyo Night]": {
+      "quickInputList.focusBackground": "#7aa2f733",
+      "quickInputList.focusForeground": "#c0caf5",
+      "quickInputList.focusIconForeground": "#7dcfff",
+      "list.focusBackground": "#7aa2f733",
+      "list.focusForeground": "#c0caf5",
+      "list.focusOutline": "#7aa2f7",
+      "list.activeSelectionBackground": "#7aa2f755",
+      "list.activeSelectionForeground": "#c0caf5",
+      "list.inactiveSelectionBackground": "#3b426166",
+      "list.inactiveSelectionForeground": "#a9b1d6",
+      "list.hoverBackground": "#2f354966",
+      "list.highlightForeground": "#ff9e64",
+      "list.focusHighlightForeground": "#ff9e64",
+      "pickerGroup.foreground": "#7dcfff",
+      "editorSuggestWidget.background": "#1e2030",
+      "editorSuggestWidget.border": "#7aa2f755",
+      "editorSuggestWidget.foreground": "#c0caf5",
+      "editorSuggestWidget.selectedBackground": "#7aa2f733",
+      "editorSuggestWidget.selectedForeground": "#c0caf5",
+      "editorSuggestWidget.highlightForeground": "#ff9e64",
+      "editorSuggestWidget.focusHighlightForeground": "#ff9e64"
+    }
+  },
+
+  "extensions.experimental.affinity": {
+    "vscodevim.vim": 1
+  },
+
+  // Catppuccin: extension flags (comments/keywords only) + see semanticTokenColorCustomizations "[Catppuccin Mocha]" for functions/macros (clangd).
+  "catppuccin.italicComments": false,
+  "catppuccin.italicKeywords": false,
+  "terminal.integrated.fontSize": 16,
+  "claudeCode.preferredLocation": "panel",
+  "workbench.colorTheme": "Catppuccin Mocha"
 }
