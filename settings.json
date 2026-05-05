@@ -19,6 +19,7 @@
   "vim.useSystemClipboard": true,
   "vim.searchHighlightColor": "#ff9e2c55",
   // Let Vim handle these so insert-mode maps below run (see init.lua <C-s> / <C-y>).
+  "search.seedWithNearestWord": true,
   "vim.handleKeys": {
     "<C-s>": true,
     "<C-y>": true,
@@ -57,16 +58,7 @@
     { "before": ["g", "I"], "commands": ["editor.action.goToImplementation"] },
     { "before": ["g", "a", "i"], "commands": ["editor.showCallHierarchy"] },
     { "before": ["<leader>", "s", "w"], "commands": ["editor.action.referenceSearch.trigger"] },
-    {
-      "before": ["<leader>", "s", "W"],
-      "commands": [
-        "editor.action.selectWord",
-        {
-          "command": "workbench.action.findInFiles",
-          "args": { "triggerSearch": true }
-        }
-      ]
-    },
+    { "before": ["<leader>", "s", "W"], "commands": ["workbench.action.findInFiles"] },
     { "before": ["K"], "commands": ["editor.action.showHover"] },
     { "before": ["<leader>", "K"], "commands": ["manpages.openFromCursor"] },
     { "before": ["<leader>", "c", "r"], "commands": ["editor.action.rename"] },

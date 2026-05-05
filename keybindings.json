@@ -1,4 +1,28 @@
 [
+  // VSCodeVim: `/` and `:` use SearchInProgressMode / CommandlineInProgress but the
+  // editor often keeps text focus; Shift+Insert would otherwise run the workbench
+  // paste into the buffer instead of the Vim command line.
+  {
+    "key": "shift+insert",
+    "command": "-editor.action.clipboardPasteAction",
+    "when": "editorTextFocus && vim.active && vim.mode == 'SearchInProgressMode'"
+  },
+  {
+    "key": "shift+insert",
+    "command": "-editor.action.clipboardPasteAction",
+    "when": "editorTextFocus && vim.active && vim.mode == 'CommandlineInProgress'"
+  },
+  {
+    "key": "shift+insert",
+    "command": "extension.vim_ctrl+v",
+    "when": "editorTextFocus && vim.active && vim.mode == 'SearchInProgressMode'"
+  },
+  {
+    "key": "shift+insert",
+    "command": "extension.vim_ctrl+v",
+    "when": "editorTextFocus && vim.active && vim.mode == 'CommandlineInProgress'"
+  },
+
   // Alt navigation is handled by VS Code so it works even when the Vim extension
   // does not receive Alt key sequences from the OS/window manager.
   {
